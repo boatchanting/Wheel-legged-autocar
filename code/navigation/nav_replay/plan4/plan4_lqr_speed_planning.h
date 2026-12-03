@@ -1,6 +1,7 @@
 #ifndef _PLAN4_LQR_SPEED_PLANNING_H_
 #define _PLAN4_LQR_SPEED_PLANNING_H_
 
+#if (CURRENT_NAV_PLAN == 4) && (NAV_PLAN4_METHOD == PLAN4_METHOD_LQR_SPEED_PLANNING)
 /*
  * Plan4 连续路线跟踪。
  *
@@ -144,4 +145,5 @@ void NavReplay_Stop(void);
 void NavReplay_Process(void);
 uint16 NavReplay_LoadStaticRouteToRam(void);
 
+#endif
 #endif

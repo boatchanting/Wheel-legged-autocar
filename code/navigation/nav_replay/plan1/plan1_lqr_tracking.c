@@ -15,6 +15,10 @@ NavReplayState_e g_replay_state = REPLAY_IDLE;
 uint16 g_target_idx = 0;
 uint8 g_current_point_type = NAV_POINT_PATH;
 uint8 g_special_action_trigger = 0;
+/* 科目一 LQR 与上层蜂鸣标志：定义位置与 plan3/plan4 保持一致，便于切换科目时无感。 */
+volatile uint8 entry_beep_request = 0U;
+volatile uint8 exit_beep_request = 0U;
+
 uint8 g_plan1_fast_uturn_state = 0U;
 uint8 g_plan1_fast_uturn_lead = 0U;
 
@@ -1072,6 +1076,8 @@ void NavReplay_Stop(void)
     g_replay_state = REPLAY_IDLE;
     g_special_action_trigger = 0;
     g_current_point_type = NAV_POINT_PATH;
+    entry_beep_request = 0U;
+    exit_beep_request = 0U;
     g_start_heading_aligned = 1;
     NavReplay_FastUTurn_ClearRuntime();
 
